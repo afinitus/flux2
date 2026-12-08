@@ -38,7 +38,7 @@ func (p *SafeRelativePath) Set(str string) error {
 	// The result of secure joining on a relative base dir is a flattened relative path.
 	cleanP, err := securejoin.SecureJoin("./", strings.TrimSpace(str))
 	if err != nil {
-		return fmt.Errorf("invalid relative path '%s': %w", cleanP, err)
+		return fmt.Errorf("invalid relative path '%s': %w", str, err)
 	}
 	// NB: required, as a secure join of "./" will result in "."
 	if cleanP == "." {
