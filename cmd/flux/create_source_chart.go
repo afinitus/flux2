@@ -102,6 +102,11 @@ func createSourceChartCmdRun(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("chart name or path is required")
 	}
 
+	if !validateStrategy(sourceChartArgs.reconcileStrategy) {
+		return fmt.Errorf("'%s' is an invalid reconcile strategy(valid: Revision, ChartVersion)",
+			sourceChartArgs.reconcileStrategy)
+	}
+
 	logger.Generatef("generating HelmChart source")
 
 	sourceLabels, err := parseLabels()
