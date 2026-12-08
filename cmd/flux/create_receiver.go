@@ -59,7 +59,7 @@ var receiverArgs receiverFlags
 
 func init() {
 	createReceiverCmd.Flags().Var(&receiverArgs.receiverType, "type", receiverArgs.receiverType.Description())
-	createReceiverCmd.Flags().StringVar(&receiverArgs.secretRef, "secret-ref", "", "")
+	createReceiverCmd.Flags().StringVar(&receiverArgs.secretRef, "secret-ref", "", "the name of an existing secret containing the webhook token")
 	createReceiverCmd.Flags().StringSliceVar(&receiverArgs.events, "event", []string{}, "also accepts comma-separated values")
 	createReceiverCmd.Flags().StringSliceVar(&receiverArgs.resources, "resource", []string{}, "also accepts comma-separated values")
 	createCmd.AddCommand(createReceiverCmd)
@@ -80,7 +80,7 @@ func createReceiverCmdRun(cmd *cobra.Command, args []string) error {
 	for _, resource := range receiverArgs.resources {
 		kind, name := utils.ParseObjectKindName(resource)
 		if kind == "" {
-			return fmt.Errorf("invalid event source '%s', must be in format <kind>/<name>", resource)
+			return fmt.Errorf("invalid resource '%s', must be in format <kind>/<name>", resource)
 		}
 
 		resources = append(resources, notificationv1.ReceiverResource{
