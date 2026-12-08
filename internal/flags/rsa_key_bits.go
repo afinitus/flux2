@@ -43,7 +43,7 @@ func (b *RSAKeyBits) Set(str string) error {
 		return fmt.Errorf("RSA key bit size must be at least 1024")
 	}
 	if bits == 0 || bits%8 != 0 {
-		return fmt.Errorf("RSA key bit size must be a multiples of 8")
+		return fmt.Errorf("RSA key bit size must be a multiple of 8")
 	}
 	*b = RSAKeyBits(bits)
 	return nil
@@ -54,5 +54,5 @@ func (b *RSAKeyBits) Type() string {
 }
 
 func (b *RSAKeyBits) Description() string {
-	return "SSH RSA public key bit size (multiplies of 8, min 1024)"
+	return "SSH RSA public key bit size (multiples of 8, min 1024)"
 }
